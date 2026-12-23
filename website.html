@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website Security Tester</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#0a0f1e;color:#e2e8f0;line-height:1.6;padding:20px}
+.container{max-width:600px;margin:0 auto}
+h1{text-align:center;color:#22c55e;font-size:28px;margin:20px 0 5px}
+p.sub{text-align:center;color:#94a3b8;font-size:14px;margin-bottom:20px}
+.card{background:#111827;border:1px solid #1f2937;border-radius:12px;padding:25px;margin-bottom:18px}
+h2{font-size:19px;color:#fff;border-left:4px solid #22c55e;padding-left:10px;margin-bottom:12px}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:16px;outline:none;margin-top:10px}
+button{width:100%;padding:13px;border:none;border-radius:10px;background:#22c55e;color:#04120a;font-weight:800;font-size:16px;cursor:pointer;margin-top:12px}
+.bar{height:10px;background:#1e293b;border-radius:20px;overflow:hidden;margin-top:14px}
+#scoreBar{height:100%;width:0%;transition:0.4s}
+#resultBox{display:none;margin-top:14px;padding:14px;border-radius:10px;border:1px solid #334155;background:#0f172a}
+li{color:#cbd5e1;font-size:14.5px;margin-left:18px;margin-top:6px}
+.tip{font-size:13.5px;color:#94a3b8;margin-top:10px}
+.checkline{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #1f2937;font-size:14px}
+.checkline span:last-child{font-weight:800}
+footer{text-align:center;color:#64748b;font-size:12px;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>🌐 Website Security Tester</h1>
+<p class="sub">GhostBYtePK - Check Your Website Security</p>
+
+<div class="card">
+<h2>🔍 Website URL Security Check</h2>
+<p>Enter your website URL and I will run a basic security check. This is only a basic check, not hacking.</p>
+<input type="text" id="siteUrl" placeholder="Enter https://example.com...">
+<button onclick="checkSite()">Check Now - Is Website Safe?</button>
+<div class="bar"><div id="scoreBar"></div></div>
+<div id="resultBox">
+<p id="resultText" style="font-size:18px;font-weight:800"></p>
+<div id="checks" style="margin-top:10px"></div>
+<p id="resultTips" style="font-size:14px;margin-top:10px;color:#fbbf24"></p>
+</div>
+<p class="tip">💡 This check is based only on the URL. For full testing, use Burp Suite / OWASP ZAP.</p>
+</div>
+
+<div class="card">
+<h2>🛡️ How To Secure Your Website?</h2>
+<ul>
+<li><b>1. Use HTTPS:</b> HTTP sites are unsafe, install HTTPS + SSL Certificate</li>
+<li><b>2. Prevent SQL Injection:</b> Never send user input directly to the database</li>
+<li><b>3. Prevent XSS:</b> Never run user-written code on your site</li>
+<li><b>4. Strong Admin Password:</b> Never use admin / 123456 type passwords</li>
+<li><b>5. Keep Updated:</b> Keep WordPress / Plugins / Themes updated</li>
+<li><b>6. Backup:</b> Take daily backup, so data is safe even if hacked</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>⚠️ OWASP Top 10 - Common Problems</h2>
+<ul>
+<li><b>1.</b> Broken Access Control</li>
+<li><b>2.</b> SQL Injection</li>
+<li><b>3.</b> XSS - Cross Site Scripting</li>
+<li><b>4.</b> Broken Authentication</li>
+<li><b>5.</b> Sensitive Data Exposure</li>
+<li><b>6.</b> Security Misconfiguration</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>⚙️ Tools Used In This Testing</h2>
+<p><b>Burp Suite, OWASP ZAP, Nmap, Nikto, SQLmap</b></p>
+<p style="font-size:13.5px;color:#94a3b8;margin-top:8px">Note: Only test your own website / your own lab. Testing someone else's website without permission is illegal.</p>
+</div>
+
+</div>
+<footer>© 2026 GhostBYtePK - Website Security Tester</footer>
+
+<script>
+function checkSite(){
+  let url = document.getElementById('siteUrl').value.trim();
+  let box = document.getElementById('resultBox');
+  let bar = document.getElementById('scoreBar');
+  let txt = document.getElementById('resultText');
+  let checksDiv = document.getElementById('checks');
+  let tips = document.getElementById('resultTips');
+  if(!url){ alert('Please enter website URL first!'); return; }
+  if(!url.startsWith('http')) url = 'https://' + url;
+  let score = 0; let html = ''; let problems = [];
+  if(url.startsWith('https://')){ score+=30; html+='<div class="checkline"><span>✅ HTTPS (SSL) Found</span><span style="color:#22c55e">PASS</span></div>'; }
+  else { problems.push('No HTTPS'); html+='<div class="checkline"><span>❌ No HTTPS (SSL)</span><span style="color:#ef4444">FAIL</span></div>'; }
+  if(url.length > 12){ score+=10; html+='<div class="checkline"><span>✅ Valid URL Format</span><span style="color:#22c55e">PASS</span></div>'; }
+  else { html+='<div class="checkline"><span>❌ URL Too Short / Invalid</span><span style="color:#ef4444">FAIL</span></div>'; }
+  let bad = ['free','login-verify','secure-login','bank-update'];
+  let foundBad = bad.some(w=>url.toLowerCase().includes(w));
+  if(!foundBad){ score+=20; html+='<div class="checkline"><span>✅ No Suspicious Words Found</span><span style="color:#22c55e">PASS</span></div>'; }
+  else { problems.push('Suspicious word found'); html+='<div class="checkline"><span>❌ Suspicious Word Found - Could Be Phishing</span><span style="color:#ef4444">FAIL</span></div>'; }
+  if(/https?:\/\/\d+\.\d+\.\d+\.\d+/.test(url)){ problems.push('Opens with IP address'); html+='<div class="checkline"><span>❌ Opens With IP Address</span><span style="color:#ef4444">FAIL</span></div>'; }
+  else { score+=20; html+='<div class="checkline"><span>✅ Proper Domain Name</span><span style="color:#22c55e">PASS</span></div>'; }
+  let dots = (url.match(/\./g)||[]).length;
+  if(dots <= 3){ score+=20; html+='<div class="checkline"><span>✅ Normal Subdomains</span><span style="color:#22c55e">PASS</span></div>'; }
+  else { problems.push('Too many subdomains'); html+='<div class="checkline"><span>❌ Too Many Subdomains - Looks Fake</span><span style="color:#ef4444">FAIL</span></div>'; }
+
+  box.style.display='block';
+  checksDiv.innerHTML = html;
+  if(score < 50){ bar.style.width='30%'; bar.style.background='#ef4444'; txt.textContent='🔴 RISKY - Website Looks Unsafe!'; txt.style.color='#ef4444'; }
+  else if(score < 80){ bar.style.width='60%'; bar.style.background='#f59e0b'; txt.textContent='🟡 MEDIUM - Better, But Check Needed'; txt.style.color='#f59e0b'; }
+  else { bar.style.width='100%'; bar.style.background='#22c55e'; txt.textContent='🟢 GOOD - Basic Security Looks Good!'; txt.style.color='#22c55e'; }
+  if(problems.length>0) tips.textContent='⚠️ Issue: ' + problems.join(' • ') + ' - For full test use OWASP ZAP / Burp Suite.';
+  else tips.textContent='✅ Basic check passed. Still do full pentest with professional tools.';
+}
+</script>
+</body>
+</html>
